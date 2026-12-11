@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .login-container {
+            background-color: #ffffff;
+            padding: 30px;
+            width: 320px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .login-container h2 {
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        .input-group {
+            position: relative;
+            margin-bottom: 15px;
+        }
+        .input-group i {
+            position: absolute;
+            left: 12px;
+            top: 12px;
+            color: #666;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 10px 10px 10px 35px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+        .options {
+            text-align: right;
+            margin-bottom: 15px;
+            font-size: 13px;
+        }
+        .options a {
+            color: #007bff;
+            text-decoration: none;
+        }
+        .options a:hover {
+            text-decoration: underline;
+        }
+        .login-btn {
+            width: 100%;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .login-btn:hover {
+            background-color: #0056b3;
+        }
+        .status-msg {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 4px;
+            text-align: center;
+            font-size: 14px;
+            display: none;
+            background-color: #cce5ff;
+            color: #004085;
+            border: 1px solid #b8daff;
+        }
+        .divider {
+            text-align: center;
+            margin: 20px 0 15px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+            font-size: 14px;
+            color: #666;
+        }
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s;
+        }
+        .social-icons a:hover {
+            transform: scale(1.1);
+        }
+        .social-icons img {
+            width: 32px;
+            height: 32px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-container">
+    <h2>Welcome Back</h2>
+    <form id="loginForm">
+        <div class="input-group">
+            <i class="fa fa-user" aria-hidden="true"></i>
+            <input type="text" id="username" placeholder="Username or Email" required>
+        </div>
+        <div class="input-group">
+            <i class="fa fa-lock" aria-hidden="true"></i>
+            <input type="password" id="password" placeholder="Password" required>
+        </div>
+        <div class="options">
+            <a href="#" id="forgotPasswordLink">Forgot Password?</a>
+        </div>
+        <button type="submit" class="login-btn">Login</button>
+    </form>
+
+    <div id="statusMessage" class="status-msg"></div>
+
+    <div class="divider">Or login with</div>
+    <div class="social-icons">
+        <a href="#" class="social-btn" data-provider="Google" title="Login with Google">
+            <img src="google.png" alt="Google">
+        </a>
+        <a href="#" class="social-btn" data-provider="Facebook" title="Login with Facebook">
+            <img src="facebook.png" alt="Facebook">
+        </a>
+        <a href="#" class="social-btn" data-provider="Twitter/X" title="Login with Twitter/X">
+            <img src="twitter.png" alt="Twitter">
+        </a>
+    </div>
+</div>
+
+<script>
+    const loginForm = document.getElementById('loginForm');
+    const statusMessage = document.getElementById('statusMessage');
+    const forgotPasswordLink = document.getElementById('forgotPasswordLink');
+    const socialButtons = document.querySelectorAll('.social-btn');
+
+    function handleSuccess(userIdentifier) {
+        sessionStorage.setItem('loggedInUser', userIdentifier);
+        alert("You are logged in successfully!");
+        window.location.href = "index2.html";
+    }
+
+    loginForm.addEventListener('submit', function(event) {
+        event.preventDefault();
+        const username = document.getElementById('username').value.trim();
+        handleSuccess(username);
+    });
+    socialButtons.forEach(button => {
+        button.addEventListener('click', function(event) {
+            event.preventDefault();
+            const provider = this.getAttribute('data-provider');
+            handleSuccess(`${provider} User`);
+        });
+    });
+    forgotPasswordLink.addEventListener('click', function(event) {
+        event.preventDefault();
+        const username = document.getElementById('username').value.trim();
+        statusMessage.style.display = 'block';
+        statusMessage.textContent = username 
+            ? `Password reset link sent to ${username}.` 
+            : 'Please enter your username or email first.';
+    });
+</script>
+
+</body>
+</html>

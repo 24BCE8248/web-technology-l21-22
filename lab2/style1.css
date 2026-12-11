@@ -1,0 +1,297 @@
+:root {
+  --teal: #2bb69d;
+  --frame: #5d8994;
+  --text: #444;
+  --page-peach: #ffddd3;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text);
+}
+
+.page {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 10px 14px 24px;
+  background: linear-gradient(135deg, #ffddd3, #ffe7df);
+}
+
+/* Decorative diamond shapes */
+.decorations {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.diamond {
+  position: absolute;
+  display: block;
+  transform: rotate(45deg);
+}
+
+/* .diamond--blue {
+  top: 90px;
+  left: -125px;
+  width: 220px;
+  height: 220px;
+  border: 25px solid rgba(190, 204, 208, 0.85);
+}
+
+.diamond--orange {
+  top: 120px;
+  left: -94px;
+  width: 165px;
+  height: 165px;
+  border: 20px solid rgba(238, 166, 137, 0.8);
+}
+
+.diamond--white {
+  top: 345px;
+  left: 95px;
+  width: 145px;
+  height: 145px;
+  border: 17px solid rgba(255, 247, 231, 0.9);
+}
+
+.diamond--small {
+  top: 455px;
+  left: 220px;
+  width: 100px;
+  height: 100px;
+  border: 13px solid rgba(190, 204, 208, 0.85);
+} */
+
+/* Keep the page content above the decorations */
+.course-heading,
+.content {
+  position: relative;
+  z-index: 1;
+}
+
+.course-heading p {
+  margin: 0;
+  color: #d45c16;
+  font-size: 16px;
+  font-style: italic;
+  font-weight: 700;
+}
+
+.content {
+  width: 100%;
+}
+
+.page-title {
+  margin: 10px 0 6px;
+  color: #315b95;
+  font-size: 28px;
+  text-align: center;
+}
+
+.form-wrapper {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.account-card {
+  width: min(544px, 100%);
+  overflow: hidden;
+  border: 6px solid var(--frame);
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 8px 20px rgba(52, 80, 85, 0.15);
+}
+
+.card-heading {
+  padding: 13px 16px;
+  border-bottom: 1px solid #d7dadd;
+  background: #eceff1;
+  text-align: center;
+}
+
+.card-heading h2 {
+  margin: 0;
+  color: #606060;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 13px 10px;
+  padding: 22px 28px 25px;
+}
+
+.field {
+  min-width: 0;
+}
+
+.field > label,
+.field legend {
+  display: block;
+  margin: 0 0 4px;
+  padding: 0;
+  color: var(--teal);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.field label span {
+  color: var(--teal);
+}
+
+.field > input:not([type="file"]),
+.field > select,
+.field > textarea {
+  width: 100%;
+  height: 30px;
+  padding: 5px 8px;
+  border: 1px solid #d8d8d8;
+  border-radius: 4px;
+  background: #fff;
+  color: #444;
+  font: inherit;
+  font-size: 14px;
+}
+
+.field input::placeholder {
+  color: #c7c7c7;
+}
+
+.field > textarea {
+  height: 72px;
+  resize: vertical;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.choice-field {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  min-height: 20px;
+}
+
+.choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: #444;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.choice input {
+  margin: 0;
+  accent-color: var(--teal);
+}
+
+.income-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+}
+
+.income-row input[type="range"] {
+  flex: 1;
+  width: 100%;
+  margin: 0;
+  accent-color: var(--teal);
+}
+
+.income-row output {
+  min-width: 42px;
+  padding: 6px 4px;
+  border-radius: 4px;
+  background: var(--teal);
+  color: #fff;
+  font-size: 13px;
+  text-align: center;
+}
+
+.file-input {
+  width: 100%;
+  color: #555;
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding: 8px 32px;
+  border-top: 1px solid #d7dadd;
+  background: #eceff1;
+}
+
+.create-button {
+  padding: 9px 18px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--teal);
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.create-button:hover {
+  background: #239e88;
+}
+
+.form-message {
+  margin: 0;
+  padding: 0;
+  font-size: 13px;
+  text-align: right;
+}
+
+.form-message:not(:empty) {
+  padding: 9px 22px;
+}
+
+.form-message.success {
+  color: #188753;
+}
+
+.form-message.error {
+  color: #c0392b;
+}
+
+/* Stack the fields on narrow screens */
+@media (max-width: 600px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+    padding: 20px 18px;
+  }
+
+  .wide {
+    grid-column: auto;
+  }
+
+  .card-footer {
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+}
